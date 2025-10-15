@@ -53,7 +53,7 @@ class _CartPageState extends State<CartPage> {
               child: Icon(Icons.arrow_back)),
         ),
         body:  Center(
-          child: productData == null ?  Column(
+          child: items.isEmpty ?  Column(
             children: [
               Padding(
                 padding: const EdgeInsets.only(top: 50),
@@ -90,7 +90,7 @@ class _CartPageState extends State<CartPage> {
               ),
             ],
           ) :
-
+          productData == null ? Center(child: CircularProgressIndicator()):
           Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -101,7 +101,7 @@ class _CartPageState extends State<CartPage> {
 
                   final prodData = productData;
                   final prodId = items[index];
-                  final item = <int,int>{int.parse(productData![index].id.toString()) : 0};
+                  // final item = <int,int>{int.parse(productData![index].id.toString()) : 0};
                   // this.counterMap.addEntries(item.entries);
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.start,
